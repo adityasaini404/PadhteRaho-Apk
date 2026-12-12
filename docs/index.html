@@ -1,47 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PadhteRaho - Your Learning Journey, All in One Place</title>
-    <meta name="description" content="Explore educational content, discover new skills and continue your learning journey with PadhteRaho. Download the latest Android APK directly from GitHub.">
-    
+    <title>PadhteRaho — Your Complete Learning Ecosystem on Android</title>
+    <meta name="description" content="Explore educational content, structured roadmaps, video lectures, and personal PDF notes in one distraction-free Android app.">
+
     <!-- Open Graph / SEO -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="PadhteRaho - Android Learning App">
-    <meta property="og:description" content="Explore educational content, discover new skills and continue your learning journey.">
+    <meta property="og:title" content="PadhteRaho — Android Learning App">
+    <meta property="og:description" content="Structured roadmaps, curated video lectures, and personal notes in one distraction-free Android app.">
     <meta property="og:image" content="./assets/logo.png">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/logo.png">
 
-    <!-- Google Fonts: Inter -->
+    <!-- Light Theme Primary (Dark only when user switches) -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('padhteraho-theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
     <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            blue: '#1A56DB',
+                            blue: '#2563EB',
+                            cyan: '#06B6D4',
                             green: '#10B981',
-                            dark: '#111827',
-                            light: '#F3F4F6'
+                            indigo: '#4F46E5',
+                            dark: '#090D16',
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     }
                 }
             }
@@ -51,96 +64,169 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="bg-brand-light text-brand-dark font-sans antialiased overflow-x-hidden">
+<body class="bg-slate-50 text-slate-900 dark:bg-brand-dark dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-300 selection:bg-brand-blue selection:text-white">
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-brand-blue via-brand-cyan to-brand-green z-[60] w-0 transition-all duration-100"></div>
+
+    <!-- Animated Professional Background -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="bg-grid-pattern animated-grid absolute inset-0"></div>
+        <div class="aurora-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        <canvas id="bg-particles" class="absolute inset-0 w-full h-full opacity-55 dark:opacity-65"></canvas>
+    </div>
+
+    <!-- =========================================
+         NAVBAR
+         ========================================= -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 border-b border-transparent">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
                 <a href="#home" class="flex items-center gap-3 group">
-                    <img src="./assets/logo.png" alt="PadhteRaho Logo" class="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform">
-                    <span class="font-bold text-xl tracking-tight text-gray-900">PadhteRaho</span>
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-brand-blue to-brand-green rounded-xl blur opacity-25 group-hover:opacity-70 transition duration-300"></div>
+                        <img src="./assets/logo.png" alt="PadhteRaho Logo" class="relative w-10 h-10 rounded-xl object-cover bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-sm">
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white block leading-none">PadhteRaho</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-brand-blue dark:text-brand-cyan">Learn &bull; Build &bull; Grow</span>
+                    </div>
                 </a>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition-colors">Home</a>
-                    <a href="#features" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition-colors">Features</a>
-                    <a href="#preview" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition-colors">Preview</a>
-                    <a href="#about" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition-colors">About</a>
-                    <a href="#download" class="bg-brand-blue hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg flex items-center gap-2">
-                        <i class="bi bi-download"></i> Download App
+                <div class="hidden lg:flex items-center space-x-7">
+                    <a href="#home" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+                    <a href="#tracks" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Tracks</a>
+                    <a href="#features" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Features</a>
+                    <a href="#demo" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Video Demo</a>
+                    <a href="#preview" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Preview</a>
+                    <a href="#faq" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">FAQ</a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-3">
+                    <button id="theme-toggle" aria-label="Switch Theme" title="Switch Light / Dark Theme" class="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-brand-blue/50 transition-all shadow-sm">
+                        <i id="theme-icon" class="bi bi-moon-stars-fill text-slate-700 text-lg"></i>
+                    </button>
+
+                    <a href="https://github.com/adityasaini404/PadhteRaho-Apk" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/5 shadow-sm">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+
+                    <a href="#download" class="bg-gradient-to-r from-brand-blue to-brand-indigo hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-blue-600/25 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="bi bi-download"></i> Download APK
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-brand-blue p-2 focus:outline-none">
-                    <i class="bi bi-list text-3xl"></i>
-                </button>
+                <div class="flex lg:hidden items-center gap-2">
+                    <button id="theme-toggle-mobile" aria-label="Switch Theme" class="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200">
+                        <i id="theme-icon-mobile" class="bi bi-moon-stars-fill text-slate-700 text-lg"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/5 text-slate-700 dark:text-slate-200">
+                        <i id="mobile-menu-icon" class="bi bi-list text-2xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
-            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
-                <a href="#home" class="mobile-link block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 rounded-lg">Home</a>
-                <a href="#features" class="mobile-link block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 rounded-lg">Features</a>
-                <a href="#preview" class="mobile-link block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 rounded-lg">Preview</a>
-                <a href="#about" class="mobile-link block px-3 py-3 text-base font-medium text-gray-800 hover:bg-gray-50 rounded-lg">About</a>
-                <a href="#download" class="mobile-link block px-3 py-3 text-base font-medium text-brand-blue bg-blue-50 rounded-lg text-center mt-4">Download APK</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 absolute w-full shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-1 flex flex-col">
+                <a href="#home" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">Home</a>
+                <a href="#tracks" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">Learning Tracks</a>
+                <a href="#features" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">Features</a>
+                <a href="#demo" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">Video Demo</a>
+                <a href="#preview" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">App Preview</a>
+                <a href="#faq" class="mobile-link px-4 py-3 text-base font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl">FAQ</a>
+                <a href="#download" class="mobile-link mt-4 bg-gradient-to-r from-brand-blue to-brand-indigo text-white px-4 py-3.5 rounded-xl font-semibold text-center flex items-center justify-center gap-2">
+                    <i class="bi bi-android2"></i> Download Latest APK
+                </a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
-        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-50 blur-3xl opacity-50 z-0"></div>
-        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-green-50 blur-3xl opacity-50 z-0"></div>
+    <!-- =========================================
+         HERO SECTION
+         ========================================= -->
+    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-                
-                <div class="text-center lg:text-left reveal">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-brand-blue text-sm font-semibold mb-6 border border-blue-100">
-                        <i class="bi bi-android2"></i> Available for Android
-                    </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-gray-900 mb-6">
-                        Your Learning Journey, <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-green">All in One Place.</span>
-                    </h1>
-                    <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0">
-                        Explore educational content, discover new skills and continue your learning journey with PadhteRaho.
-                    </p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <a href="#download" class="bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3">
-                            <i class="bi bi-download"></i> Download for Android
-                        </a>
-                        <a href="#features" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-sm hover:shadow flex items-center justify-center gap-2">
-                            Explore Features <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <div id="hero-version-info" class="mt-6 text-sm text-gray-500 flex items-center justify-center lg:justify-start gap-2">
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-brand-blue dark:text-blue-300 text-xs sm:text-sm font-medium mb-6">
                         <span class="flex h-2 w-2 relative">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
                         </span>
-                        Fetching latest version...
+                        <span id="hero-version-info">Fetching latest Android release...</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-slate-900 dark:text-white mb-6">
+                        Your Learning Journey, <br class="hidden sm:block">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-brand-cyan to-brand-green animate-gradient">
+                            All in One Place.
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Stop jumping between scattered playlists and messy folders. <strong class="text-slate-900 dark:text-slate-200">PadhteRaho</strong> brings curated video lectures, step-by-step roadmaps, and personal PDF notes into one fast Android app.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+                        <a href="#download" class="bg-gradient-to-r from-brand-blue to-brand-indigo hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-4 rounded-full font-semibold text-base transition-all shadow-xl shadow-blue-600/25 hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                            <i class="bi bi-android2 text-xl"></i> Download for Android
+                        </a>
+                        <a href="#demo" class="bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-200 dark:border-white/15 px-8 py-4 rounded-full font-semibold text-base transition-all shadow-sm flex items-center justify-center gap-2">
+                            <i class="bi bi-youtube text-red-500 text-lg"></i> Watch Short Demo
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-slate-200 dark:border-white/10">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-blue dark:text-brand-cyan" id="hero-total-downloads">--</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Total Downloads</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"><span class="counter" data-target="6">0</span>+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Tech Domains</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-green"><span class="counter" data-target="100">0</span>%</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Free for Students</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="relative mx-auto w-full max-w-sm lg:max-w-md reveal" style="transition-delay: 200ms;">
-                    <div class="phone-mockup relative mx-auto border-gray-800 bg-gray-900 border-[10px] rounded-[2.5rem] h-[600px] w-[300px] shadow-2xl overflow-hidden">
-                        <div class="w-[120px] h-[20px] bg-gray-900 absolute top-0 left-1/2 -translate-x-1/2 rounded-b-[1rem] z-20"></div>
-                        <img src="./assets/screenshots/screen-home.png" alt="PadhteRaho Home Screen" class="w-full h-full object-cover" loading="eager">
-                    </div>
-                    <div class="absolute -right-6 top-20 bg-white p-3 rounded-2xl shadow-xl animate-float hidden md:block">
-                        <i class="bi bi-play-circle text-brand-blue text-2xl"></i>
-                    </div>
-                    <div class="absolute -left-6 bottom-20 bg-white p-3 rounded-2xl shadow-xl animate-float-delayed hidden md:block">
-                        <i class="bi bi-journal-check text-brand-green text-2xl"></i>
+                <!-- Right: 3D Interactive Phone -->
+                <div class="lg:col-span-5 relative flex justify-center reveal" style="transition-delay: 150ms;">
+                    <div class="relative tilt-card" id="hero-phone">
+                        <div class="absolute -inset-6 bg-gradient-to-tr from-brand-blue/20 via-brand-cyan/20 to-brand-green/20 rounded-[3rem] blur-2xl opacity-80"></div>
+
+                        <div class="phone-mockup relative mx-auto border-slate-900 bg-slate-950 border-[10px] rounded-[2.8rem] h-[590px] w-[290px] shadow-2xl overflow-hidden ring-1 ring-black/10 dark:ring-white/15">
+                            <div class="phone-notch"></div>
+                            <img src="./assets/screenshots/screen-home.png" alt="PadhteRaho Home Screen" class="w-full h-full object-cover" loading="eager">
+                        </div>
+
+                        <div class="absolute -right-4 sm:-right-10 top-16 surface-card px-4 py-3 rounded-2xl shadow-xl animate-float hidden sm:flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-brand-blue dark:text-blue-400 flex items-center justify-center text-lg">
+                                <i class="bi bi-play-fill"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-900 dark:text-white">HD Lectures</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">Curated Playlists</div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -left-4 sm:-left-10 bottom-24 surface-card px-4 py-3 rounded-2xl shadow-xl animate-float-delayed hidden sm:flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-brand-green flex items-center justify-center text-lg">
+                                <i class="bi bi-journal-check"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-slate-900 dark:text-white">PDF Roadmaps</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">&amp; Personal Notes</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -148,280 +234,545 @@
         </div>
     </section>
 
-    <!-- App Preview Section -->
-    <section id="preview" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Designed for Focused Learning</h2>
-                <p class="text-lg text-gray-600">A clean, intuitive interface that keeps you engaged without any distractions.</p>
+    <!-- =========================================
+         TECH STACK MARQUEE
+         ========================================= -->
+    <div class="border-y border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.02] py-5 overflow-hidden">
+        <div class="marquee-track flex items-center gap-12 whitespace-nowrap text-slate-600 dark:text-slate-400 text-sm font-medium">
+            <span class="flex items-center gap-2"><i class="bi bi-filetype-java text-orange-500 text-lg"></i> Java &amp; DSA</span>
+            <span class="flex items-center gap-2"><i class="bi bi-filetype-py text-amber-500 text-lg"></i> Python</span>
+            <span class="flex items-center gap-2"><i class="bi bi-code-slash text-cyan-600 dark:text-cyan-400 text-lg"></i> Web Development</span>
+            <span class="flex items-center gap-2"><i class="bi bi-android2 text-emerald-500 text-lg"></i> Android &amp; Kotlin</span>
+            <span class="flex items-center gap-2"><i class="bi bi-bar-chart-line text-purple-500 text-lg"></i> Data Analytics</span>
+            <span class="flex items-center gap-2"><i class="bi bi-database text-blue-500 text-lg"></i> SQL &amp; Databases</span>
+            <span class="flex items-center gap-2"><i class="bi bi-git text-red-500 text-lg"></i> Git &amp; GitHub</span>
+            <span class="flex items-center gap-2"><i class="bi bi-briefcase text-pink-500 text-lg"></i> Placement Prep</span>
+            <!-- Duplicate -->
+            <span class="flex items-center gap-2"><i class="bi bi-filetype-java text-orange-500 text-lg"></i> Java &amp; DSA</span>
+            <span class="flex items-center gap-2"><i class="bi bi-filetype-py text-amber-500 text-lg"></i> Python</span>
+            <span class="flex items-center gap-2"><i class="bi bi-code-slash text-cyan-600 dark:text-cyan-400 text-lg"></i> Web Development</span>
+            <span class="flex items-center gap-2"><i class="bi bi-android2 text-emerald-500 text-lg"></i> Android &amp; Kotlin</span>
+            <span class="flex items-center gap-2"><i class="bi bi-bar-chart-line text-purple-500 text-lg"></i> Data Analytics</span>
+            <span class="flex items-center gap-2"><i class="bi bi-database text-blue-500 text-lg"></i> SQL &amp; Databases</span>
+            <span class="flex items-center gap-2"><i class="bi bi-git text-red-500 text-lg"></i> Git &amp; GitHub</span>
+            <span class="flex items-center gap-2"><i class="bi bi-briefcase text-pink-500 text-lg"></i> Placement Prep</span>
+        </div>
+    </div>
+
+    <!-- =========================================
+         BEFORE vs AFTER COMPARISON
+         ========================================= -->
+    <section class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-blue dark:text-brand-cyan">Why Switch?</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2">Focus More. Search Less.</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="reveal" style="transition-delay: 100ms;">
-                    <div class="phone-mockup mx-auto border-gray-800 bg-gray-900 border-[8px] rounded-[2rem] h-[500px] w-[250px] shadow-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
-                        <img src="./assets/screenshots/screen-explore.png" alt="Explore Courses" class="w-full h-full object-cover" loading="lazy">
+            <div class="grid md:grid-cols-2 gap-6 reveal">
+                <!-- Without PadhteRaho -->
+                <div class="surface-card rounded-3xl p-8 border-rose-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-semibold mb-5">
+                        <i class="bi bi-x-circle-fill"></i> Without PadhteRaho
                     </div>
-                    <h3 class="text-center font-semibold text-gray-800 mt-6">Explore Courses</h3>
+                    <ul class="space-y-4 text-sm text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-3"><i class="bi bi-dash-circle text-rose-500 mt-0.5"></i> Endless searching for the right playlist on YouTube</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-dash-circle text-rose-500 mt-0.5"></i> Distracting recommendations breaking your study flow</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-dash-circle text-rose-500 mt-0.5"></i> Notes scattered across WhatsApp, Drive, and Downloads</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-dash-circle text-rose-500 mt-0.5"></i> No clear roadmap on what topic to learn next</li>
+                    </ul>
                 </div>
-                <div class="reveal" style="transition-delay: 200ms;">
-                    <div class="phone-mockup mx-auto border-gray-800 bg-gray-900 border-[8px] rounded-[2rem] h-[500px] w-[250px] shadow-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
-                        <img src="./assets/screenshots/screen-notes.png" alt="Personal Notes" class="w-full h-full object-cover" loading="lazy">
+
+                <!-- With PadhteRaho -->
+                <div class="surface-card rounded-3xl p-8 border-emerald-500/30 ring-1 ring-emerald-500/15">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold mb-5">
+                        <i class="bi bi-check-circle-fill"></i> With PadhteRaho
                     </div>
-                    <h3 class="text-center font-semibold text-gray-800 mt-6">Personal Notes</h3>
-                </div>
-                <div class="reveal" style="transition-delay: 300ms;">
-                    <div class="phone-mockup mx-auto border-gray-800 bg-gray-900 border-[8px] rounded-[2rem] h-[500px] w-[250px] shadow-xl overflow-hidden hover:-translate-y-2 transition-transform duration-300">
-                        <img src="./assets/screenshots/screen-course.png" alt="Video Lectures" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h3 class="text-center font-semibold text-gray-800 mt-6">Video Lectures</h3>
+                    <ul class="space-y-4 text-sm text-slate-700 dark:text-slate-200">
+                        <li class="flex items-start gap-3"><i class="bi bi-check-circle-fill text-brand-green mt-0.5"></i> Hand-picked, structured video lectures per domain</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-check-circle-fill text-brand-green mt-0.5"></i> Zero-clutter interface built purely for studying</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-check-circle-fill text-brand-green mt-0.5"></i> All PDF notes &amp; cheatsheets organized in one tab</li>
+                        <li class="flex items-start gap-3"><i class="bi bi-check-circle-fill text-brand-green mt-0.5"></i> Step-by-step career roadmaps + daily streak tracking</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-24 bg-brand-light">
+    <!-- =========================================
+         INTERACTIVE LEARNING TRACKS
+         ========================================= -->
+    <section id="tracks" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-blue dark:text-brand-cyan">What You Can Learn</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Structured Paths for Every Goal</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-lg">Pick a domain to explore the curated lectures, PDF roadmaps, and cheatsheets included inside PadhteRaho.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10 reveal" id="track-tabs">
+                <button data-track="web" class="track-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all">Web Development</button>
+                <button data-track="android" class="track-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all">Android Dev</button>
+                <button data-track="dsa" class="track-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all">DSA &amp; Placements</button>
+                <button data-track="data" class="track-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all">Data Analytics</button>
+            </div>
+
+            <div id="track-display" class="surface-card rounded-3xl p-8 md:p-10 max-w-5xl mx-auto reveal"></div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FEATURES BENTO GRID
+         ========================================= -->
+    <section id="features" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Everything You Need to Succeed</h2>
-                <p class="text-lg text-gray-600">Powerful features built into one seamless application.</p>
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Why Students Love It</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Everything You Need to Succeed</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400">Built from the ground up to keep you focused, organized, and consistent every day.</p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal">
-                    <div class="w-14 h-14 bg-blue-50 text-brand-blue rounded-xl flex items-center justify-center text-2xl mb-6">
+                <div class="feature-card surface-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-blue-500/10 border border-blue-500/20 text-brand-blue dark:text-blue-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="bi bi-grid-1x2-fill"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Educational Categories</h3>
-                    <p class="text-gray-600 leading-relaxed">Explore a wide range of subjects from Programming and Web Development to Data Analytics and Android.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Educational Categories</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Explore subjects from Programming and Web Development to Data Analytics and Android, neatly organized.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 100ms;">
-                    <div class="w-14 h-14 bg-green-50 text-brand-green rounded-xl flex items-center justify-center text-2xl mb-6">
+
+                <div class="feature-card surface-card p-8 rounded-3xl reveal" style="transition-delay: 80ms;">
+                    <div class="w-14 h-14 bg-emerald-500/10 border border-emerald-500/20 text-brand-green rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="bi bi-play-btn-fill"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Video-Based Learning</h3>
-                    <p class="text-gray-600 leading-relaxed">Learn directly from the best teachers with high-quality, curated video lectures for every topic.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Curated Video Lectures</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Learn from top educators without getting lost in endless recommendations or clickbait distractions.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 200ms;">
-                    <div class="w-14 h-14 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+
+                <div class="feature-card surface-card p-8 rounded-3xl reveal" style="transition-delay: 160ms;">
+                    <div class="w-14 h-14 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="bi bi-map-fill"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Learning Roadmaps</h3>
-                    <p class="text-gray-600 leading-relaxed">Follow step-by-step guides and download PDF roadmaps to master your skills efficiently.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Step-by-Step Roadmaps</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Never wonder what to learn next. Follow clear visual roadmaps and download PDF guides offline.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal">
-                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+
+                <div class="feature-card surface-card p-8 rounded-3xl reveal">
+                    <div class="w-14 h-14 bg-purple-500/10 border border-purple-500/20 text-purple-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="bi bi-journal-text"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Personal Notes</h3>
-                    <p class="text-gray-600 leading-relaxed">Keep all your important PDF notes, cheatsheets, and study materials organized in one place.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Personal PDF Notes</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Access handwritten notes, quick revision cheatsheets, and study materials anytime in one place.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 100ms;">
-                    <div class="w-14 h-14 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+
+                <div class="feature-card surface-card p-8 rounded-3xl reveal" style="transition-delay: 80ms;">
+                    <div class="w-14 h-14 bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
                         <i class="bi bi-clock-history"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Continue Learning</h3>
-                    <p class="text-gray-600 leading-relaxed">Pick up right where you left off. Track your daily progress and maintain your learning streak.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Continue Learning</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Pick up right where you left off. Track your daily progress and build an unstoppable streak.</p>
                 </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 200ms;">
-                    <div class="w-14 h-14 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-6">
-                        <i class="bi bi-cpu-fill"></i>
+
+                <div class="feature-card surface-card p-8 rounded-3xl reveal" style="transition-delay: 160ms;">
+                    <div class="w-14 h-14 bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="bi bi-lightning-charge-fill"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Explore Technologies</h3>
-                    <p class="text-gray-600 leading-relaxed">Dive into multiple programming languages and modern technologies tailored for placements.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Lightweight &amp; Fast</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm">Designed natively for Android to run smoothly even on budget devices and low-bandwidth networks.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why PadhteRaho Section -->
-    <section id="about" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Why Choose PadhteRaho?</h2>
-                    <p class="text-lg text-gray-600 mb-8">We built PadhteRaho with a single goal: to make learning simple, organized, and accessible for everyone.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl">
-                                <i class="bi bi-check-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900">Simple Learning Experience</h4>
-                                <p class="text-gray-600 mt-1">No clutter, no distractions. Just pure educational content.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl">
-                                <i class="bi bi-check-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900">Organized Educational Content</h4>
-                                <p class="text-gray-600 mt-1">Courses, notes, and roadmaps are categorized logically so you find what you need fast.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl">
-                                <i class="bi bi-check-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900">Easy Navigation</h4>
-                                <p class="text-gray-600 mt-1">Intuitive bottom navigation bar makes switching between sections effortless.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl">
-                                <i class="bi bi-check-lg"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-gray-900">Learn at Your Own Pace</h4>
-                                <p class="text-gray-600 mt-1">Set your own daily goals. Track your streak and learn whenever you want.</p>
-                            </div>
-                        </div>
+    <!-- =========================================
+         SHORT VIDEO DEMO SECTION (OPTION B: YOUTUBE SHORTS)
+         ========================================= -->
+    <section id="demo" class="py-24 bg-slate-100/70 dark:bg-white/[0.02] border-y border-slate-200 dark:border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 reveal">
+                    <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-red-500 mb-2">
+                        <i class="bi bi-youtube text-base"></i> 60-Second App Walkthrough
+                    </span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">See PadhteRaho in Action</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        Watch this short YouTube demo to see how smoothly you can explore courses, open visual roadmaps, read PDF notes, and stay consistent right from your Android phone.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
+                        <li class="flex items-center gap-3"><i class="bi bi-check-circle-fill text-brand-green"></i> Clean, lag-free bottom navigation</li>
+                        <li class="flex items-center gap-3"><i class="bi bi-check-circle-fill text-brand-green"></i> Instant PDF roadmap &amp; notes viewer</li>
+                        <li class="flex items-center gap-3"><i class="bi bi-check-circle-fill text-brand-green"></i> Distraction-free video lecture player</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#download" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-blue to-brand-indigo text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-blue-600/20 hover:-translate-y-0.5 transition-all">
+                            <i class="bi bi-download"></i> Try It Yourself
+                        </a>
+                        <button id="copy-share-btn" class="inline-flex items-center gap-2 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-slate-200 px-5 py-3 rounded-full text-sm font-semibold hover:bg-slate-50 dark:hover:bg-white/10 transition-all">
+                            <i class="bi bi-share"></i> Share with Friends
+                        </button>
                     </div>
                 </div>
-                
-                <div class="relative reveal" style="transition-delay: 200ms;">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-100 to-green-50 rounded-3xl transform rotate-3 scale-105"></div>
-                    <img src="./assets/screenshots/screen-roadmap.png" alt="Learning Roadmap" class="relative z-10 rounded-2xl shadow-lg border border-gray-100 mx-auto w-full max-w-sm">
+
+                <!-- Right: YouTube Shorts Vertical Frame -->
+                <div class="lg:col-span-6 flex justify-center reveal" style="transition-delay: 120ms;">
+                    <div class="relative">
+                        <div class="absolute -inset-5 bg-gradient-to-tr from-brand-blue/25 to-brand-green/25 rounded-[2.5rem] blur-2xl"></div>
+                        <div class="relative w-[290px] sm:w-[310px] aspect-[9/16] rounded-[2.2rem] overflow-hidden border-[8px] border-slate-900 bg-slate-950 shadow-2xl ring-1 ring-black/10 dark:ring-white/15">
+                            <iframe
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/8M0vQg5S4wY?rel=0"
+                                title="PadhteRaho Short Demo"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- How to Install Section -->
-    <section class="py-24 bg-brand-dark text-white rounded-t-[3rem]">
+    <!-- =========================================
+         INTERACTIVE APP PREVIEW SHOWCASE
+         ========================================= -->
+    <section id="preview" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">How to Install</h2>
-                <p class="text-lg text-gray-400">Get PadhteRaho on your Android device in three simple steps.</p>
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-6 reveal">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-blue dark:text-brand-cyan">Inside the App</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Designed for Zero-Distraction Focus</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8">Click any screen below to preview how PadhteRaho organizes your entire study workflow.</p>
+
+                    <div class="space-y-3" id="preview-buttons">
+                        <button data-screen="./assets/screenshots/screen-home.png" data-title="Home Dashboard" class="preview-btn active w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-brand-blue dark:text-blue-400 flex items-center justify-center text-xl shrink-0"><i class="bi bi-house-door-fill"></i></div>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Home &amp; Continue Learning</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Resume recent courses and check your daily streak.</div>
+                            </div>
+                        </button>
+                        <button data-screen="./assets/screenshots/screen-explore.png" data-title="Explore Courses" class="preview-btn w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-brand-green flex items-center justify-center text-xl shrink-0"><i class="bi bi-compass-fill"></i></div>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Explore Categories</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Browse programming languages, frameworks, and tools.</div>
+                            </div>
+                        </button>
+                        <button data-screen="./assets/screenshots/screen-notes.png" data-title="Personal Notes" class="preview-btn w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl shrink-0"><i class="bi bi-journal-bookmark-fill"></i></div>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Personal Notes &amp; PDFs</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Quick revision sheets and organized study materials.</div>
+                            </div>
+                        </button>
+                        <button data-screen="./assets/screenshots/screen-course.png" data-title="Video Lectures" class="preview-btn w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl shrink-0"><i class="bi bi-play-circle-fill"></i></div>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Clean Video Player</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Watch structured lectures chapter by chapter.</div>
+                            </div>
+                        </button>
+                        <button data-screen="./assets/screenshots/screen-roadmap.png" data-title="Learning Roadmaps" class="preview-btn w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0"><i class="bi bi-signpost-split-fill"></i></div>
+                            <div>
+                                <div class="font-semibold text-slate-900 dark:text-white">Career Roadmaps</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Visual step-by-step paths from beginner to job-ready.</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 flex flex-col items-center reveal" style="transition-delay: 150ms;">
+                    <div class="relative">
+                        <div class="absolute -inset-6 bg-gradient-to-tr from-brand-blue/20 to-brand-green/20 rounded-[3rem] blur-2xl"></div>
+                        <div class="phone-mockup relative mx-auto border-slate-900 bg-slate-950 border-[10px] rounded-[2.8rem] h-[580px] w-[285px] shadow-2xl overflow-hidden ring-1 ring-black/10 dark:ring-white/15">
+                            <div class="phone-notch"></div>
+                            <img id="preview-phone-img" src="./assets/screenshots/screen-home.png" alt="App Screen Preview" class="w-full h-full object-cover transition-opacity duration-300">
+                        </div>
+                    </div>
+                    <span id="preview-caption" class="mt-5 text-sm font-mono text-brand-blue dark:text-brand-cyan">Home Dashboard</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         STUDENT FEEDBACK / TESTIMONIALS
+         ========================================= -->
+    <section class="py-20 bg-slate-100/60 dark:bg-white/[0.015] border-y border-slate-200 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Community Love</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2">Built for Students, Loved by Learners</h2>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-gray-800 p-8 rounded-2xl relative reveal">
-                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-blue rounded-full flex items-center justify-center text-xl font-bold shadow-lg">1</div>
-                    <h3 class="text-xl font-bold mt-4 mb-3">Download APK</h3>
-                    <p class="text-gray-400">Click the download button below to get the latest APK file directly from GitHub.</p>
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                <div class="surface-card p-7 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">"Finally an app where DSA roadmaps, video lectures, and revision PDFs are all in one place. Saved me hours of searching!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70 dark:border-white/10">
+                        <div class="w-9 h-9 rounded-full bg-blue-500/15 text-brand-blue dark:text-blue-400 font-bold text-xs flex items-center justify-center">RV</div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white">Rohan Verma</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">B.Tech CSE</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-gray-800 p-8 rounded-2xl relative reveal" style="transition-delay: 100ms;">
-                    <div class="absolute -top-6 left-8 w-12 h-12 bg-brand-green rounded-full flex items-center justify-center text-xl font-bold shadow-lg">2</div>
-                    <h3 class="text-xl font-bold mt-4 mb-3">Open the File</h3>
-                    <p class="text-gray-400">Locate the downloaded APK file on your device and tap to open it.</p>
-                </div>
-                <div class="bg-gray-800 p-8 rounded-2xl relative reveal" style="transition-delay: 200ms;">
-                    <div class="absolute -top-6 left-8 w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-xl font-bold shadow-lg">3</div>
-                    <h3 class="text-xl font-bold mt-4 mb-3">Allow Installation</h3>
-                    <p class="text-gray-400">If prompted, allow installation from unknown sources in your settings, then install.</p>
-                </div>
-            </div>
 
-            <div class="mt-12 bg-gray-800/50 border border-gray-700 rounded-xl p-6 flex items-start gap-4 max-w-3xl mx-auto reveal">
-                <i class="bi bi-shield-exclamation text-yellow-500 text-2xl mt-1"></i>
-                <div>
-                    <h4 class="font-semibold text-white">Security Note</h4>
-                    <p class="text-sm text-gray-400 mt-1">Because PadhteRaho is installed outside of the Google Play Store, Android may show a warning about installing from an unknown source. This is a standard security feature. You can safely bypass it by granting your browser permission to install the app.</p>
+                <div class="surface-card p-7 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">"Super lightweight UI and zero distractions. The personal notes section is my go-to before college exams and interviews."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70 dark:border-white/10">
+                        <div class="w-9 h-9 rounded-full bg-emerald-500/15 text-brand-green font-bold text-xs flex items-center justify-center">AS</div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white">Ananya Sharma</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">BCA Student</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="surface-card p-7 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4 gap-1">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">"The Web Dev &amp; Android tracks gave me a clear step-by-step path. Best free learning companion on Android."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70 dark:border-white/10">
+                        <div class="w-9 h-9 rounded-full bg-purple-500/15 text-purple-500 font-bold text-xs flex items-center justify-center">KP</div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-900 dark:text-white">Karan Patel</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400">Aspiring Developer</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Download Section (Dynamic GitHub API) -->
-    <section id="download" class="py-24 bg-white">
+    <!-- =========================================
+         DYNAMIC DOWNLOAD (TOTAL DOWNLOADS ONLY)
+         ========================================= -->
+    <section id="download" class="py-24 relative">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-light rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 text-center relative overflow-hidden reveal">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-50 -mr-20 -mt-20"></div>
-                
-                <img src="./assets/logo.png" alt="PadhteRaho Logo" class="w-20 h-20 mx-auto mb-6 rounded-2xl shadow-md">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ready to Start Learning?</h2>
-                <p class="text-gray-600 mb-8 max-w-lg mx-auto">Download the latest version of PadhteRaho and take your learning journey to the next level.</p>
-                
-                <div id="download-container" class="flex flex-col items-center justify-center min-h-[120px]">
+            <div class="surface-card rounded-[2.5rem] p-8 md:p-14 text-center relative overflow-hidden reveal">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-brand-blue/15 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-green/15 rounded-full blur-3xl -ml-24 -mb-24 pointer-events-none"></div>
+
+                <img src="./assets/logo.png" alt="PadhteRaho Logo" class="w-20 h-20 mx-auto mb-5 rounded-2xl shadow-xl border border-slate-200 dark:border-white/15 relative z-10">
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3 relative z-10">Download PadhteRaho for Android</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto relative z-10">Get the latest signed APK directly from our official GitHub Releases and start learning today.</p>
+
+                <!-- Total Downloads Stat Card -->
+                <div class="inline-flex items-center gap-4 px-7 py-4 rounded-2xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 mb-8 relative z-10">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-brand-blue dark:text-brand-cyan flex items-center justify-center text-xl">
+                        <i class="bi bi-cloud-arrow-down-fill"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Downloads</div>
+                        <div id="total-downloads" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">--</div>
+                    </div>
+                </div>
+
+                <div id="download-container" class="flex flex-col items-center justify-center min-h-[120px] relative z-10">
                     <div id="download-loading" class="flex flex-col items-center gap-3">
-                        <div class="w-8 h-8 border-4 border-brand-blue border-t-transparent rounded-full animate-spin"></div>
-                        <p class="text-gray-500 text-sm">Fetching latest release info...</p>
+                        <div class="w-9 h-9 border-4 border-brand-blue dark:border-brand-cyan border-t-transparent rounded-full animate-spin"></div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-mono">Fetching latest release from GitHub...</p>
                     </div>
 
-                    <div id="download-success" class="hidden flex-col items-center">
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-                            <a id="apk-download-btn" href="#" class="bg-brand-blue hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3 w-full sm:w-auto">
-                                <i class="bi bi-android2"></i> Download APK
+                    <div id="download-success" class="hidden flex-col items-center w-full">
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6 w-full sm:w-auto">
+                            <a id="apk-download-btn" href="#" class="bg-gradient-to-r from-brand-blue to-brand-indigo hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-xl shadow-blue-600/30 hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                                <i class="bi bi-android2 text-xl"></i> Download Latest APK
                             </a>
-                            <a id="github-release-btn" href="https://github.com/adityasaini404/PadhteRaho-Apk/releases/latest" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 px-6 py-4 rounded-full font-semibold text-lg transition-all flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <a id="github-release-btn" href="https://github.com/adityasaini404/PadhteRaho-Apk/releases" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-200 dark:border-white/15 px-7 py-4 rounded-full font-semibold text-lg transition-all flex items-center justify-center gap-2">
                                 <i class="bi bi-github"></i> View on GitHub
                             </a>
                         </div>
-                        <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 bg-white px-6 py-3 rounded-xl border border-gray-200 shadow-sm">
-                            <span class="flex items-center gap-1"><i class="bi bi-tag-fill text-brand-blue"></i> <span id="apk-version">v1.0.0</span></span>
-                            <span class="hidden sm:inline text-gray-300">|</span>
-                            <span class="flex items-center gap-1"><i class="bi bi-hdd-fill text-brand-green"></i> <span id="apk-size">0 MB</span></span>
-                            <span class="hidden sm:inline text-gray-300">|</span>
-                            <span class="flex items-center gap-1"><i class="bi bi-calendar3 text-gray-400"></i> <span id="apk-date">Date</span></span>
+
+                        <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-900/80 px-6 py-3 rounded-2xl border border-slate-200 dark:border-white/10">
+                            <span class="flex items-center gap-1.5"><i class="bi bi-tag-fill text-brand-blue dark:text-brand-cyan"></i> Version: <strong id="apk-version">v1.0.0</strong></span>
+                            <span class="text-slate-300 dark:text-slate-600">|</span>
+                            <span class="flex items-center gap-1.5"><i class="bi bi-hdd-fill text-brand-green"></i> <span id="apk-size">0 MB</span></span>
+                            <span class="text-slate-300 dark:text-slate-600">|</span>
+                            <span class="flex items-center gap-1.5"><i class="bi bi-calendar3 text-blue-500"></i> <span id="apk-date">Date</span></span>
+                        </div>
+
+                        <div id="release-notes-box" class="hidden mt-6 w-full max-w-xl text-left bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-5">
+                            <div class="text-xs font-mono uppercase tracking-wider text-brand-blue dark:text-brand-cyan mb-2 flex items-center gap-2">
+                                <i class="bi bi-stars"></i> What's New in This Release
+                            </div>
+                            <p id="release-notes-text" class="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed"></p>
                         </div>
                     </div>
 
                     <div id="download-error" class="hidden flex-col items-center">
-                        <p class="text-red-500 mb-4 flex items-center gap-2"><i class="bi bi-exclamation-circle"></i> Unable to fetch the latest release automatically.</p>
-                        <a href="https://github.com/adityasaini404/PadhteRaho-Apk/releases/latest" target="_blank" rel="noopener noreferrer" class="bg-gray-800 hover:bg-gray-900 text-white px-8 py-3 rounded-full font-semibold transition-all flex items-center justify-center gap-2">
-                            <i class="bi bi-github"></i> Go to GitHub Releases
+                        <p class="text-rose-500 mb-4 flex items-center gap-2 text-sm"><i class="bi bi-exclamation-triangle"></i> Could not auto-fetch release info right now.</p>
+                        <a href="https://github.com/adityasaini404/PadhteRaho-Apk/releases/latest" target="_blank" rel="noopener noreferrer" class="bg-slate-900 dark:bg-white/10 text-white px-8 py-3.5 rounded-full font-semibold transition-all flex items-center gap-2">
+                            <i class="bi bi-github"></i> Download from GitHub Releases
                         </a>
                     </div>
                 </div>
-
-                <p class="mt-6 text-xs text-gray-400">Latest version fetched dynamically via GitHub API.</p>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+    <!-- =========================================
+         HOW TO INSTALL
+         ========================================= -->
+    <section class="py-20 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-8 items-center md:items-start">
-                <div class="text-center md:text-left">
-                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
-                        <img src="./assets/logo.png" alt="PadhteRaho Logo" class="w-8 h-8 rounded-lg">
-                        <span class="font-bold text-xl text-white">PadhteRaho</span>
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-green">Quick Setup</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Install in 30 Seconds</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400">Safe, signed, and directly from our official GitHub Releases.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="surface-card p-8 rounded-3xl reveal">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-blue to-indigo-600 rounded-2xl flex items-center justify-center text-xl font-bold text-white mb-6 shadow-lg shadow-blue-600/20">1</div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Download APK</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Tap the download button above to get the latest signed APK directly from GitHub.</p>
+                </div>
+                <div class="surface-card p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center text-xl font-bold text-white mb-6 shadow-lg shadow-emerald-600/20">2</div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Tap to Open</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Locate the downloaded <code class="text-brand-blue dark:text-brand-cyan font-mono">.apk</code> file in your browser downloads or file manager.</p>
+                </div>
+                <div class="surface-card p-8 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-xl font-bold text-white mb-6 shadow-lg shadow-amber-600/20">3</div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-3">Allow &amp; Install</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Allow "Install from Unknown Sources" if prompted, then tap Install and start learning!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FAQ ACCORDION
+         ========================================= -->
+    <section id="faq" class="py-24 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-white/[0.015]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-blue dark:text-brand-cyan">Got Questions?</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4 reveal" id="faq-list">
+                <div class="faq-item surface-card rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center font-semibold text-slate-900 dark:text-white">
+                        <span>Is PadhteRaho completely free to use?</span>
+                        <i class="bi bi-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Yes! PadhteRaho is built for students and learners. All roadmaps, curated video lectures, and PDF notes are accessible for free.
                     </div>
-                    <p class="text-sm text-gray-400 max-w-xs mx-auto md:mx-0">
-                        Your complete learning companion for exploring educational content, discovering new skills, and achieving your goals.
+                </div>
+
+                <div class="faq-item surface-card rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center font-semibold text-slate-900 dark:text-white">
+                        <span>Is it safe to install the APK outside the Play Store?</span>
+                        <i class="bi bi-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        100% safe. The APK is hosted directly on our official GitHub repository. Android shows a standard "Unknown Sources" prompt for any app installed via browser.
+                    </div>
+                </div>
+
+                <div class="faq-item surface-card rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center font-semibold text-slate-900 dark:text-white">
+                        <span>What Android version is required?</span>
+                        <i class="bi bi-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        PadhteRaho supports Android 7.0 (Nougat) and above, and is optimized to run smoothly even on budget devices.
+                    </div>
+                </div>
+
+                <div class="faq-item surface-card rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center font-semibold text-slate-900 dark:text-white">
+                        <span>How do I get future updates?</span>
+                        <i class="bi bi-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Simply visit this website or our GitHub Releases page anytime—the download button always pulls the latest version automatically!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER
+         ========================================= -->
+    <footer class="bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 py-14 border-t border-slate-200 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="./assets/logo.png" alt="PadhteRaho Logo" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10">
+                        <span class="font-display font-bold text-xl text-slate-900 dark:text-white">PadhteRaho</span>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
+                        Your complete learning companion for exploring educational content, mastering new tech skills, and staying consistent every day.
                     </p>
                 </div>
 
-                <div class="text-center md:text-left">
-                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
-                        <li><a href="#preview" class="hover:text-white transition-colors">App Preview</a></li>
-                        <li><a href="#download" class="hover:text-white transition-colors">Download APK</a></li>
+                <div>
+                    <h4 class="text-slate-900 dark:text-white font-semibold mb-4 text-sm uppercase tracking-wider">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#tracks" class="hover:text-brand-blue dark:hover:text-white transition-colors">Learning Tracks</a></li>
+                        <li><a href="#features" class="hover:text-brand-blue dark:hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#demo" class="hover:text-brand-blue dark:hover:text-white transition-colors">Video Demo</a></li>
+                        <li><a href="#preview" class="hover:text-brand-blue dark:hover:text-white transition-colors">App Preview</a></li>
+                        <li><a href="#download" class="hover:text-brand-blue dark:hover:text-white transition-colors">Download APK</a></li>
                     </ul>
                 </div>
 
-                <div class="text-center md:text-left">
-                    <h4 class="text-white font-semibold mb-4">Connect</h4>
-                    <ul class="space-y-2 text-sm">
+                <div>
+                    <h4 class="text-slate-900 dark:text-white font-semibold mb-4 text-sm uppercase tracking-wider">Developer</h4>
+                    <ul class="space-y-2.5 text-sm">
                         <li>
-                            <a href="https://github.com/adityasaini404/PadhteRaho-Apk" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center justify-center md:justify-start gap-2">
+                            <a href="https://github.com/adityasaini404/PadhteRaho-Apk" target="_blank" rel="noopener noreferrer" class="hover:text-brand-blue dark:hover:text-white transition-colors inline-flex items-center gap-2">
                                 <i class="bi bi-github"></i> GitHub Repository
                             </a>
                         </li>
-                        <li class="text-gray-500 mt-4">
-                            Developed by <span class="text-white font-medium">Aditya Saini</span>
+                        <li class="pt-2">
+                            Built with ❤️ by <span class="text-slate-900 dark:text-white font-medium">Aditya Saini</span>
                         </li>
                     </ul>
                 </div>
             </div>
 
-            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
-                &copy; <span id="year"></span> PadhteRaho. All rights reserved.
+            <div class="border-t border-slate-200 dark:border-white/10 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <span>&copy; <span id="year"></span> PadhteRaho. All rights reserved.</span>
+                <span class="font-mono">Made for Learners</span>
             </div>
         </div>
     </footer>
 
-    <button id="back-to-top" class="fixed bottom-6 right-6 bg-brand-blue text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 transition-all opacity-0 invisible focus:outline-none z-50 flex items-center justify-center">
-        <i class="bi bi-arrow-up text-xl"></i>
+    <!-- Toast Notification for Share Button -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-full text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-[70] flex items-center gap-2">
+        <i class="bi bi-check-circle-fill text-brand-green"></i>
+        <span>Link copied! Share PadhteRaho with your friends.</span>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 bg-brand-blue/90 hover:bg-brand-blue text-white w-12 h-12 rounded-full shadow-lg shadow-blue-600/30 backdrop-blur-md border border-white/15 transition-all opacity-0 invisible z-50 flex items-center justify-center">
+        <i class="bi bi-arrow-up text-lg"></i>
     </button>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./js/script.js"></script>
 </body>
 </html>
